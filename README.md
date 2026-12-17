@@ -1,338 +1,251 @@
-# RoboTO\_Hardware
+# Team electronics
 
-Repo for the team's electronics PCBs and projetcs
+KiCad projects, shared libraries and project template for our PCBs.
 
-\# Team electronics
+**KiCad version:** 10 (everyone uses the same major version)
 
+## Contents
 
+- [Golden rules](#golden-rules)
+- [Git in two minutes](#git-in-two-minutes)
+- [Repository layout](#repository-layout)
+- [First-time setup](#first-time-setup)
+- [Creating a new board](#creating-a-new-board)
+- [Working on your board](#working-on-your-board)
+- [Central libraries](#central-libraries)
+- [Releasing a board](#releasing-a-board)
+- [Troubleshooting](#troubleshooting)
+- [Maintaining the repo](#maintaining-the-repo)
 
-KiCad projects and the shared component library for our PCBs.
+---
 
+## Golden rules
 
+> [!IMPORTANT]
+> 1. **One board, one owner.** Ask before editing someone else's board.
+> 2. **Board work goes on a branch** and reaches `main` through a pull request.
+> 3. **Library additions go directly to `main`.**
+> 4. **Close KiCad** before switching branches, pulling or updating from `main`.
+> 5. **Never put this repo in Dropbox, OneDrive or Google Drive.**
 
-\*\*KiCad version:\*\* `X.Y` (fill in; everyone uses the same major version)
+---
 
-
-
-\## The rules in short
-
-
-
-1\. One board, one owner. Don't edit someone else's board without agreeing with them first.
-
-2\. Board work happens on a branch and reaches `main` through a pull request.
-
-3\. Library parts go directly to `main`.
-
-4\. Close KiCad before switching branches, pulling or updating from `main`.
-
-5\. Never keep this repository inside Dropbox, OneDrive or Google Drive.
-
-
-
-\## Words you'll meet
-
-
+## Git in two minutes
 
 | Word | Meaning |
-
 |---|---|
+| **Repository** | This folder and its whole history |
+| **Clone** | Download the repo to your computer |
+| **Commit** | Save a snapshot on your computer, with a message |
+| **Push** | Send your commits to GitHub |
+| **Fetch / Pull** | Check for / download other people's commits |
+| **Branch** | A separate line of work |
+| **`main`** | The shared branch |
+| **Pull request (PR)** | A request to merge your branch into `main` |
 
-| Repository (repo) | This folder and its whole history |
+> [!NOTE]
+> Saving in KiCad is not a commit, and a commit is not a push. Others see your work only after you push it.
 
-| Clone | Download the repo to your computer |
+---
 
-| Commit | Save a snapshot on your computer, with a short message |
-
-| Push | Send your commits to GitHub |
-
-| Fetch / Pull | Check for / download other people's commits |
-
-| Branch | A separate line of work that doesn't affect others |
-
-| `main` | The shared, reviewed branch |
-
-| Pull request (PR) | A request to merge your branch into `main` |
-
-
-
-Saving in KiCad is \*\*not\*\* a commit, and a commit is \*\*not\*\* a push. Others see your work only after you push it.
-
-
-
-\## How the repo is organized
-
-
+## Repository layout
 
 ```
-
 ├── README.md
-
 ├── .gitignore
-
 ├── .gitattributes
-
+├── boards/
+│   └── <board-name>/              # one KiCad project per board
 ├── lib/
-
-│   ├── team.kicad\_sym      # symbols
-
-│   ├── team.pretty/        # footprints
-
-│   └── 3dmodels/           # STEP files
-
-├── docs/
-
-│   └── interfaces.md       # connectors and pinouts between boards
-
-└── boards/
-
-&#x20;   └── <board-name>/       # one KiCad project per board
-
+│   ├── sym-lib-table              # shared list of symbol libraries
+│   ├── R_0603.kicad_sym           # symbol libraries, by type and size
+│   ├── C_0603.kicad_sym
+│   ├── team.pretty/               # all footprints
+│   ├── 3dmodels/                  # STEP files
+│   └── blocks/team.kicad_blocks/  # design blocks
+├── templates/
+│   └── board-template/            # starting point for new boards
+└── docs/
+    └── interfaces.md              # connectors and pinouts between boards
 ```
 
-
-
-Use lowercase names with hyphens, such as `motor-driver`.
-
-
+### Who owns what
 
 | Board | Owner |
-
 |---|---|
-
 | `<board-name>` | `<name>` |
 
+---
 
+## First-time setup
 
-\## First-time setup
+Do this once on each computer.
 
+1. Create a GitHub account and ask to be added to the repo.
+2. Install **KiCad 10** and **GitHub Desktop**, then sign in.
+3. In GitHub Desktop, choose **File → Clone repository**. Pick a folder that isn't cloud-synced (on Windows, check that `Documents` isn't synced by OneDrive).
+4. In KiCad, open **Preferences → Configure Paths** and set `KICAD_USER_TEMPLATE_DIR` to the `templates` folder of your clone.
 
+> [!NOTE]
+> Step 4 replaces your personal template folder. If you already have templates there, copy `board-template` into it instead.
 
-1\. Create a GitHub account and ask to be added to the repo.
+The libraries need no setup: each board already points to them.
 
-2\. Install KiCad (version above) and GitHub Desktop, then sign in.
+---
 
-3\. In GitHub Desktop: \*\*File → Clone repository\*\*. Choose a folder that isn't cloud-synced. On Windows, check that `Documents` isn't synced by OneDrive.
+## Creating a new board
 
-4\. Open a board by double-clicking its `.kicad\_pro` file.
+1. Switch to `main`, pull, and create a branch such as `power/first-schematic`.
+2. In KiCad, choose **File → New Project from Template → User Templates → board-template**.
+3. Save it so the project files end up directly in `boards/<board-name>/`. Use lowercase names with hyphens.
+4. Check that you can place a team symbol and footprint.
+5. Add the board to the [ownership table](#who-owns-what), then commit and publish your branch.
 
+> [!WARNING]
+> The library paths only work if the project is exactly two folders below the repo root.
 
+---
 
-\### Starting a new board
+## Working on your board
 
+### Start a task
 
+1. Switch to `main`, **Fetch origin**, then **Pull origin**.
+2. **Current branch → New branch**, based on `main`, named `<board>/<task>`.
+3. **Publish branch**.
 
-1\. Create a branch (see below).
+### Every session
 
-2\. In KiCad, create the project in `boards/<board-name>/`. Make sure there's no extra nested folder.
+1. With KiCad closed: **Fetch origin**, then **Branch → Update from main**. This brings in new library parts without undoing your work.
+2. Work in KiCad and save often.
+3. After each logical step, check the changed files, write a message such as `power: route feedback loop` and **Commit**.
+4. **Push origin** before you leave. It's also your backup.
 
-3\. Add the team library (next section).
+### Open a pull request
 
-4\. Add your board to the table above.
+1. Run **ERC** and **DRC**. Fix the errors or explain them.
+2. Export the schematic as PDF and take screenshots of the layout and 3D view.
+3. Commit, **Update from main**, and push.
+4. **Branch → Create pull request**. GitHub opens in your browser.
+5. Describe what changed and why, attach the files and pick a reviewer.
+6. Make any requested fixes on the same branch and push. The PR updates itself.
+7. After approval, **Merge pull request** and delete the branch.
 
+> [!IMPORTANT]
+> If you changed a connector, update `docs/interfaces.md` and get the other board's owner to approve.
 
+---
 
-\## The central library
+## Central libraries
 
+Each board links to the libraries in `lib/` through its **project** library tables. Paths start with `${KIPRJMOD}/../../lib/`, where `${KIPRJMOD}` is the folder of the open project. Never use a path starting with `C:/Users/...`.
 
+| Library | Location | How boards link to it |
+|---|---|---|
+| Symbols | `lib/*.kicad_sym` | One **Table** entry pointing to `lib/sym-lib-table` |
+| Footprints | `lib/team.pretty` | Project footprint table |
+| Design blocks | `lib/blocks/team.kicad_blocks` | Project design block table |
 
-\### Adding it to a board
+The project template already contains all three.
 
+### Adding to a library
 
+Use this for new symbols, footprints, 3D models and design blocks.
 
-This is done once per board. The project must be open.
+1. Save, close KiCad and commit your board work.
+2. Switch to `main`, **Fetch origin**, then **Pull origin**.
+3. Open KiCad and create the item.
+4. Check pinouts and footprint dimensions against the datasheet.
+5. Close KiCad. Commit **only files in `lib/`**, for example `lib: add AP64351 buck regulator`, then **Push origin**.
+6. Switch back to your branch and choose **Branch → Update from main**.
 
+If you already created the item on your branch: commit your board files only, switch to `main` choosing **Bring my changes**, pull, and continue from step 5.
 
+### Creating a new symbol library
 
-1\. \*\*Preferences → Manage Symbol Libraries → Project Specific Libraries\*\*. Add a row with nickname `team` and path `${KIPRJMOD}/../../lib/team.kicad\_sym`
+For example, the first 0402 capacitor library. Follow the steps above, and at step 3:
 
-2\. \*\*Preferences → Manage Footprint Libraries → Project Specific Libraries\*\*. Add a row with nickname `team` and path `${KIPRJMOD}/../../lib/team.pretty`
+1. In the Symbol Editor, create the library file in `lib/`.
+2. If KiCad added it to the board's project table, remove that row.
+3. In **Manage Symbol Libraries → Project Specific Libraries**, open the nested table and add the new file there, with a `${KIPRJMOD}/../../lib/` path.
 
-3\. Commit the `sym-lib-table` and `fp-lib-table` files that appear in your board folder.
+Commit both the new `.kicad_sym` file and `lib/sym-lib-table`.
 
+### 3D models
 
+Put the file in `lib/3dmodels/` and set the footprint's model path to `${KIPRJMOD}/../../lib/3dmodels/<file>.step`.
 
-`${KIPRJMOD}` means "the folder of this project", so the path works on every computer. Never type a path starting with `C:/Users/...`.
+### Design blocks
 
+- Use only parts from the team libraries.
+- Add only circuits that have been tested on a real board.
+- Placed blocks are copies. If you fix one, tell the owners of boards that use it.
 
+### Changing existing parts
 
-For 3D models, put the file in `lib/3dmodels/` and set the path in the footprint properties to `${KIPRJMOD}/../../lib/3dmodels/<file>.step`
+> [!CAUTION]
+> Don't change the pins or pads of a part someone may be using. Add a new part with a different name.
 
+Placed symbols and footprints are copied into each design. Check what will change before running **Update from library** on a board.
 
+---
 
-\### Adding a new part
+## Releasing a board
 
-
-
-Library parts go straight to `main`, so everyone can use them.
-
-
-
-1\. Save, close KiCad and commit your board work on your branch.
-
-2\. Switch to `main`, then \*\*Fetch origin\*\* and \*\*Pull origin\*\*.
-
-3\. Open KiCad and create the part in the `team` library (Symbol Editor, Footprint Editor).
-
-4\. Check pin numbers and footprint dimensions against the datasheet.
-
-5\. Close KiCad. Commit \*\*only files in `lib/`\*\*, with a message like `lib: add AP64351 buck regulator`. Then \*\*Push origin\*\*.
-
-6\. Switch back to your branch and choose \*\*Branch → Update from main\*\*.
-
-
-
-If you already created the part while on your branch: commit your board files only, switch to `main` choosing \*\*Bring my changes\*\*, pull, then continue from step 5. If GitHub Desktop refuses or reports a conflict, ask for help.
-
-
-
-\### Changing an existing part
-
-
-
-\- Don't change the pins or pads of a part someone may be using. Add a new part with a different name.
-
-\- Placed parts are copied into each design, so library edits don't change finished boards. They do if someone runs \*\*Update symbols / footprints from library\*\*, so check what will change before doing that.
-
-
-
-\## Working on your board
-
-
-
-\### Starting a new task
-
-
-
-1\. Switch to `main`, then \*\*Fetch origin\*\* and \*\*Pull origin\*\*.
-
-2\. \*\*Current branch → New branch\*\*, based on `main`. Name it `<board>/<task>`, for example `power/input-protection`.
-
-3\. Click \*\*Publish branch\*\*.
-
-
-
-\### Every work session
-
-
-
-1\. With KiCad closed: \*\*Fetch origin\*\*, then \*\*Branch → Update from main\*\*. This brings in new library parts without undoing your work.
-
-2\. Open KiCad and work. Save often.
-
-3\. Commit whenever you finish a logical step. Check the list of changed files, write what you did (`power: route feedback loop`) and click \*\*Commit\*\*.
-
-4\. \*\*Push origin\*\* before you leave. It's also your backup.
-
-
-
-\### Opening a pull request
-
-
-
-1\. Run \*\*ERC\*\* on the schematic and \*\*DRC\*\* on the PCB. Fix the errors or explain them in the PR.
-
-2\. Export the schematic as PDF. Take screenshots of the layout and 3D view.
-
-3\. Commit, \*\*Update from main\*\*, then push.
-
-4\. \*\*Branch → Create pull request\*\*. GitHub opens in your browser.
-
-5\. Describe what changed and why, attach the PDF and screenshots, and pick a reviewer.
-
-6\. The reviewer checks it, opening your branch in KiCad if needed. Make any fixes on the same branch and push; the PR updates by itself.
-
-7\. After approval, click \*\*Merge pull request\*\*, then delete the branch.
-
-
-
-If you changed a connector, update `docs/interfaces.md` and get the owner of the other board to approve.
-
-
-
-\## Releasing a board for fabrication
-
-
-
-1\. Put the version (`v1.0`) in the schematic title block and on the silkscreen.
-
-2\. Merge the final work into `main` through a pull request.
-
-3\. Switch to `main`, pull, and run ERC and DRC once more.
-
-4\. Export Gerbers and drill files (\*\*File → Fabrication Outputs\*\*), the BOM (from the schematic editor) and, if needed for assembly, the component placement file. Put them in `boards/<board>/fab/`, then zip them.
-
-5\. Check the Gerbers in the KiCad Gerber Viewer.
-
-6\. On GitHub: \*\*Releases → Draft a new release\*\*. Create a tag named `<board>-v1.0`, target `main`, attach the zip, add notes and publish.
-
-
+1. Put the version (`v1.0`) in the title block and on the silkscreen.
+2. Merge the final work into `main` through a pull request.
+3. Switch to `main`, pull, and run ERC and DRC once more.
+4. Export Gerbers, drill files, BOM and (for assembly) placement file into `boards/<board>/fab/`, then zip them.
+5. Check the Gerbers in the Gerber Viewer.
+6. On GitHub: **Releases → Draft a new release**. Create the tag `<board>-v1.0` on `main`, attach the zip, add notes and publish.
 
 Never move or reuse a tag. A fix after ordering becomes `v1.1`.
 
+To open an old version, download **Source code (zip)** from its release page into a separate folder.
 
+---
 
-To look at an old version, download \*\*Source code (zip)\*\* from its release page and open it in a separate folder.
+## Troubleshooting
 
+| Problem | What to do |
+|---|---|
+| Conflict | Click **Abort merge** and ask for help. Don't edit KiCad files by hand. |
+| Missing library | Check that the project is in `boards/<name>/` and look at its library tables. |
+| Unwanted uncommitted changes | Right-click the file → **Discard changes**. This removes your edits. |
+| Bad commit | In **History**, right-click it → **Revert changes in commit**. |
+| Files changed that you didn't edit | KiCad sometimes rewrites project files. Don't commit changes outside your task. |
 
+> [!TIP]
+> Unsure? Ask before clicking. Committed work is very hard to lose; uncommitted work is easy to lose.
 
-\## When something goes wrong
+---
 
+## Maintaining the repo
 
+### Project template
 
-\- \*\*Conflict:\*\* stop, click \*\*Abort merge\*\* and ask for help. Don't edit KiCad files by hand.
+Edit `templates/board-template/` through a pull request. It holds the library tables, title block and design rules.
 
-\- \*\*Missing library warning:\*\* check the two library tables and that the folder structure is unchanged.
+The template is **copied** into new boards, so later changes don't affect existing ones.
 
-\- \*\*Unwanted changes, not committed:\*\* right-click the file → \*\*Discard changes\*\*. Be careful, as this removes your edits.
-
-\- \*\*Bad commit:\*\* in \*\*History\*\*, right-click it → \*\*Revert changes in commit\*\*.
-
-\- \*\*Files changed that you didn't edit:\*\* KiCad sometimes rewrites project files. Don't commit changes outside your task.
-
-\- \*\*Unsure:\*\* ask before clicking. Committed work is very hard to lose; uncommitted work is easy to lose.
-
-
-
-\## Repo settings (for whoever creates the repo)
-
-
+### Git settings
 
 `.gitignore`:
 
-
-
 ```gitignore
-
-\*.kicad\_prl
-
+*.kicad_prl
 fp-info-cache
-
-\*-backups/
-
-\_autosave-\*
-
-\*.lck
-
-\*.bak
-
-boards/\*/fab/
-
+*-backups/
+_autosave-*
+*.lck
+*.bak
+boards/*/fab/
 ```
-
-
 
 `.gitattributes`:
 
-
-
 ```gitattributes
-
-\* text=auto
-
+* text=auto
 ```
 
-
-
 Don't require pull requests on `main` in the GitHub settings, or library commits will be blocked.
-
