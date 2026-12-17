@@ -1,0 +1,14 @@
+
+\*.kicad\_prl
+
+fp-info-cache
+
+\*-backups/
+
+\_autosave-\*
+
+\*.lck
+
+\*.bak
+
+boards/\*/fab/
