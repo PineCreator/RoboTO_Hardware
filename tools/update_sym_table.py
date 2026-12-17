@@ -1,13 +1,13 @@
 """Rebuild lib/sym-lib-table from the libraries in lib/sym_lib/.
 
-Keep this file in the tools/ folder of the repo and double-click it.
+Keep this file in the tools/ folder of the repo.
 """
 from pathlib import Path
 
 # Paths are relative to this script, so it works on every computer
 LIB_DIR = Path(__file__).resolve().parent.parent / "lib"
 SYM_DIR = LIB_DIR / "sym_lib"
-TABLE = LIB_DIR / "sym-lib-table"
+TABLE = SYM_DIR / "sym-lib-table"
 
 
 def make_row(name):
@@ -29,14 +29,8 @@ def main():
 
     TABLE.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
 
-    print(f"Table updated with {len(names)} libraries:")
-    for name in names:
-        print("  " + name)
-
 
 try:
     main()
 except Exception as error:
     print(f"Something went wrong: {error}")
-
-input("\nPress Enter to close...")
