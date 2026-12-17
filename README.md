@@ -15,6 +15,7 @@ KiCad projects, shared libraries and project template for our PCBs.
 - [Central libraries](#central-libraries)
 - [Releasing a board](#releasing-a-board)
 - [Troubleshooting](#troubleshooting)
+- [Maintaining the repo](#maintaining-the-repo)
 
 ---
 
@@ -56,12 +57,16 @@ KiCad projects, shared libraries and project template for our PCBs.
 ├── boards/
 │   └── <board-name>/              # one KiCad project per board
 ├── lib/
-│   ├── sym_lib/                   # folder with all symbol libraries
-│   ├── fp_lib/                    # folder with all footprints
-│   ├── 3D_models/                 # STEP files
-│   └── blocks/                    # design blocks
-└── templates/
-    └── Default/                   # starting point for new boards
+│   ├── sym-lib-table              # shared list of symbol libraries
+│   ├── R_0603.kicad_sym           # symbol libraries, by type and size
+│   ├── C_0603.kicad_sym
+│   ├── team.pretty/               # all footprints
+│   ├── 3dmodels/                  # STEP files
+│   └── blocks/team.kicad_blocks/  # design blocks
+├── templates/
+│   └── board-template/            # starting point for new boards
+└── docs/
+    └── interfaces.md              # connectors and pinouts between boards
 ```
 
 ### Who owns what
@@ -90,9 +95,9 @@ The libraries need no setup: each board already points to them.
 
 ## Creating a new board
 
-1. Switch to `main`, pull, and create a branch such as `power/first_schematic`.
+1. Switch to `main`, pull, and create a branch such as `power/first-schematic`.
 2. In KiCad, choose **File → New Project from Template → User Templates → board-template**.
-3. Save it so the project files end up directly in `boards/<board_name>/`. Use lowercase names with underscores.
+3. Save it so the project files end up directly in `boards/<board-name>/`. Use lowercase names with hyphens.
 4. Check that you can place a team symbol and footprint.
 5. Add the board to the [ownership table](#who-owns-what), then commit and publish your branch.
 
@@ -119,11 +124,15 @@ The libraries need no setup: each board already points to them.
 ### Open a pull request
 
 1. Run **ERC** and **DRC**. Fix the errors or explain them.
-2. Commit, **Update from main**, and push.
-3. **Branch → Create pull request**. GitHub opens in your browser.
-4. Describe what changed and why, then pick a reviewer.
-5. Make any requested fixes on the same branch and push. The PR updates itself.
-6. After approval, **Merge pull request** and delete the branch.
+2. Export the schematic as PDF and take screenshots of the layout and 3D view.
+3. Commit, **Update from main**, and push.
+4. **Branch → Create pull request**. GitHub opens in your browser.
+5. Describe what changed and why, attach the files and pick a reviewer.
+6. Make any requested fixes on the same branch and push. The PR updates itself.
+7. After approval, **Merge pull request** and delete the branch.
+
+> [!IMPORTANT]
+> If you changed a connector, update `docs/interfaces.md` and get the other board's owner to approve.
 
 ---
 
@@ -134,7 +143,7 @@ Each board links to the libraries in `lib/` through its **project** library tabl
 | Library | Location | How boards link to it |
 |---|---|---|
 | Symbols | `lib/*.kicad_sym` | One **Table** entry pointing to `lib/sym-lib-table` |
-| Footprints | `lib\fb_lib\RoboTO_General.pretty` | Project footprint table |
+| Footprints | `lib/team.pretty` | Project footprint table |
 | Design blocks | `lib/blocks/team.kicad_blocks` | Project design block table |
 
 The project template already contains all three.
@@ -208,3 +217,35 @@ To open an old version, download **Source code (zip)** from its release page int
 
 > [!TIP]
 > Unsure? Ask before clicking. Committed work is very hard to lose; uncommitted work is easy to lose.
+
+---
+
+## Maintaining the repo
+
+### Project template
+
+Edit `templates/board-template/` through a pull request. It holds the library tables, title block and design rules.
+
+The template is **copied** into new boards, so later changes don't affect existing ones.
+
+### Git settings
+
+`.gitignore`:
+
+```gitignore
+*.kicad_prl
+fp-info-cache
+*-backups/
+_autosave-*
+*.lck
+*.bak
+boards/*/fab/
+```
+
+`.gitattributes`:
+
+```gitattributes
+* text=auto
+```
+
+Don't require pull requests on `main` in the GitHub settings, or library commits will be blocked.
