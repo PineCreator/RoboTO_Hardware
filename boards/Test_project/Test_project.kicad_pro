@@ -492,7 +492,7 @@
     "pinned_symbol_libs": []
   },
   "meta": {
-    "filename": "Default.kicad_pro",
+    "filename": "Test_project.kicad_pro",
     "version": 3
   },
   "net_settings": {
@@ -660,18 +660,18 @@
     "subpart_id_separator": 0,
     "top_level_sheets": [
       {
-        "filename": "Default.kicad_sch",
-        "name": "Root",
+        "filename": "Test_project.kicad_sch",
+        "name": "Test_project",
         "uuid": "5a5cce40-e651-4ed7-8f7a-b689a00e2c59"
       }
     ],
-    "used_designators": "",
+    "used_designators": "IC1",
     "variants": []
   },
   "sheets": [
     [
       "5a5cce40-e651-4ed7-8f7a-b689a00e2c59",
-      "Root"
+      "Test_project"
     ]
   ],
   "text_variables": {},
