@@ -1,0 +1,4 @@
+(fp_lib_table
+	(version 7)
+	(lib (name "RoboTO_General") (type "KiCad") (uri "${KIPRJMOD}/../../lib/RoboTO_FP.pretty") (options "") (descr ""))
+)
