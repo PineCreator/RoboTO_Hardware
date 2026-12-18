@@ -298,10 +298,10 @@ def prepare_board_branch(branch):
             lambda b: b not in (MAIN_BRANCH, before),
             "In GitHub Desktop, click 'Current Branch' and choose your board's branch.\n"
             "If asked what to do with your changes, choose 'Bring my changes'.\n"
-            "If Desktop shows an error, save again in KiCad, close it and try again.")
+            "If GitHub Desktop shows an error, save again in KiCad.")
 
     step("2. Save and close KiCad")
-    pause("Save your work in KiCad (File -> Save), then close KiCad completely.")
+    pause("Save your work in KiCad, then close KiCad completely.")
     wait_until_kicad_is_closed()
     return branch
 
@@ -333,8 +333,7 @@ def switch_to_main():
     wait_for_branch(
         lambda b: b == MAIN_BRANCH,
         f"In GitHub Desktop, click 'Current Branch' and choose '{MAIN_BRANCH}'.\n"
-        "If asked what to do with your changes, choose 'Bring my changes'.\n"
-        "If Desktop shows an error, save again in KiCad, close it and try again.")
+        "If asked what to do with your changes, choose 'Bring my changes'.\n")
 
 
 def update_main():
