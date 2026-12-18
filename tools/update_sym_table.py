@@ -274,7 +274,7 @@ def clean_board_table(table, shared):
         for name in removed:
             print("  " + name)
     else:
-        print(f"\nNo duplicate rows in {board}'s table.")
+        print(f"\nNo duplicate rows in {board}'s table. Are you sure you created a project liabrary and not a global one?")
 
 
 def commit_message(new, gone):
