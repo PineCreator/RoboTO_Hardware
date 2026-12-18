@@ -55,27 +55,17 @@ KiCad projects, shared libraries and project template for our PCBs.
 ├── .gitignore
 ├── .gitattributes
 ├── boards/
-│   └── <board-name>/              # one KiCad project per board
+│   └── <board-name>/               # one KiCad project per board
 ├── lib/
-│   ├── sym-lib-table              # shared list of symbol libraries
-│   ├── R_0603.kicad_sym           # symbol libraries, by type and size
-│   ├── C_0603.kicad_sym
-│   ├── team.pretty/               # all footprints
-│   ├── 3dmodels/                  # STEP files
-│   └── blocks/team.kicad_blocks/  # design blocks
+│   ├── global-sym-lib-table        # shared list of symbol libraries
+│   ├── sym_lib
+│   ├── RoboTO_FP.pretty/           # all footprints
+│   ├── 3D_models/                  # STEP files
+│   └── RoboTO_DB.kicad_blocks/     # design blocks
 ├── templates/
-│   └── board-template/            # starting point for new boards
-└── docs/
-    └── interfaces.md              # connectors and pinouts between boards
+│   └── Default/                    # starting point for new boards
+└── docs/                           # where to put datasheets and documentation
 ```
-
-### Who owns what
-
-| Board | Owner |
-|---|---|
-| `<board-name>` | `<name>` |
-
----
 
 ## First-time setup
 
@@ -95,11 +85,12 @@ The libraries need no setup: each board already points to them.
 
 ## Creating a new board
 
-1. Switch to `main`, pull, and create a branch such as `power/first-schematic`.
+1. Switch to `main`, fetch (then pull if possible)
 2. In KiCad, choose **File → New Project from Template → User Templates → board-template**.
-3. Save it so the project files end up directly in `boards/<board-name>/`. Use lowercase names with hyphens.
-4. Check that you can place a team symbol and footprint.
-5. Add the board to the [ownership table](#who-owns-what), then commit and publish your branch.
+3. Save it so the project files end up directly in `boards/<board_name>/`. Use lowercase names with underscores.
+4. Save it, commit and push the newly created files.
+5. Create a branch such as `<board_name>_<your_name>`, and move to it.
+6. Check that you can place a team symbol and footprint.
 
 > [!WARNING]
 > The library paths only work if the project is exactly two folders below the repo root.
@@ -108,13 +99,7 @@ The libraries need no setup: each board already points to them.
 
 ## Working on your board
 
-### Start a task
-
-1. Switch to `main`, **Fetch origin**, then **Pull origin**.
-2. **Current branch → New branch**, based on `main`, named `<board>/<task>`.
-3. **Publish branch**.
-
-### Every session
+### At the start of every session
 
 1. With KiCad closed: **Fetch origin**, then **Branch → Update from main**. This brings in new library parts without undoing your work.
 2. Work in KiCad and save often.
@@ -124,15 +109,11 @@ The libraries need no setup: each board already points to them.
 ### Open a pull request
 
 1. Run **ERC** and **DRC**. Fix the errors or explain them.
-2. Export the schematic as PDF and take screenshots of the layout and 3D view.
-3. Commit, **Update from main**, and push.
-4. **Branch → Create pull request**. GitHub opens in your browser.
-5. Describe what changed and why, attach the files and pick a reviewer.
-6. Make any requested fixes on the same branch and push. The PR updates itself.
-7. After approval, **Merge pull request** and delete the branch.
-
-> [!IMPORTANT]
-> If you changed a connector, update `docs/interfaces.md` and get the other board's owner to approve.
+2. Commit, **Update from main**, and push.
+3. **Branch → Create pull request**. GitHub opens in your browser.
+4. Describe what changed and why.
+5. Make any requested fixes on the same branch and push. The PR updates itself.
+6. After approval, **Merge pull request** and delete the branch.
 
 ---
 
@@ -142,9 +123,9 @@ Each board links to the libraries in `lib/` through its **project** library tabl
 
 | Library | Location | How boards link to it |
 |---|---|---|
-| Symbols | `lib/*.kicad_sym` | One **Table** entry pointing to `lib/sym-lib-table` |
-| Footprints | `lib/team.pretty` | Project footprint table |
-| Design blocks | `lib/blocks/team.kicad_blocks` | Project design block table |
+| Symbols | `lib/sym_lib/*.kicad_sym` | One **Table** entry pointing to `lib/global-sym-lib-table` |
+| Footprints | `lib/RoboTO_FP.pretty` | Project footprint table |
+| Design blocks | `lib/RoboTO_DB.kicad_blocks` | Project design block table |
 
 The project template already contains all three.
 

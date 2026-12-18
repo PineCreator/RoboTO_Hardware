@@ -15,4 +15,5 @@
 	(lib (name "!resistors_0603") (type "KiCad") (uri "${KIPRJMOD}/../../lib/sym_lib/!resistors_0603.kicad_sym") (options "") (descr ""))
 	(lib (name "!resistors_1210") (type "KiCad") (uri "${KIPRJMOD}/../../lib/sym_lib/!resistors_1210.kicad_sym") (options "") (descr ""))
 	(lib (name "!test_lib") (type "KiCad") (uri "${KIPRJMOD}/../../lib/sym_lib/!test_lib.kicad_sym") (options "") (descr ""))
+	(lib (name "!test_lib_2") (type "KiCad") (uri "${KIPRJMOD}/../../lib/sym_lib/!test_lib_2.kicad_sym") (options "") (descr ""))
 )
