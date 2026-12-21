@@ -11,7 +11,7 @@ Names start with `!` (they appear first in KiCad and stay separate from its own 
 ## Components
 
 ```
-ID_data_data_data       most important data first, separated by _
+ID_data1_data2_data3       most important data first, separated by _
 ```
 
 `ID` is the part identifier: `R`, `C`, `LED`, `MCU`...
@@ -60,7 +60,7 @@ size value tolerance type (PPM)         e.g.  0603 120k 0.1% thin film 25PPM
 ## Capacitors
 
 ```
-C_value_(size)_maxV                     e.g.  C_100u_1017_35V
+C_value_(size)_maxV_(dielectric)        e.g.  C_100u_1017_35V
 ```
 
 | Type | Library | Size in the name |
@@ -73,7 +73,7 @@ C_value_(size)_maxV                     e.g.  C_100u_1017_35V
 Description:
 
 ```
-type value size tolerance maxV          e.g.  Ceramic 100n 0603 10% 50V
+type value size tolerance maxV (dielectric)          e.g.  Ceramic 100n 0603 10% 50V
 ```
 
 ## New kinds of components
