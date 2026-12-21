@@ -226,9 +226,6 @@ Same idea: you create it on your board's branch, then move it to `main`.
 7. Make any requested fixes on the same branch and push. The PR updates itself.
 8. After approval, click **Merge pull request** and delete the branch.
 
-> [!IMPORTANT]
-> If you changed a connector, tell the owner of the board on the other side, and get their approval.
-
 ---
 
 ## How the central library works
